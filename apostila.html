@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apostila — Sistema ToDo | HTML, CSS & JavaScript</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <style>
+    /* ─── RESET ─────────────────────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ─── VARIÁVEIS ──────────────────────────────────────────── */
+    :root {
+      --bg:            #0d1117;
+      --sidebar-bg:    #161b22;
+      --surface:       #21262d;
+      --border:        #30363d;
+      --accent:        #dc2626;
+      --accent-hover:  #b91c1c;
+      --green:         #16a34a;
+      --blue:          #3b82f6;
+      --yellow:        #f1e05a;
+      --text:          #e6edf3;
+      --text-muted:    #8b949e;
+      --code-bg:       #161b22;
+      --font-mono:     'Space Mono', monospace;
+      --font-sans:     'Inter', sans-serif;
+      --sidebar-w:     285px;
+      --header-h:      62px;
+    }
+
+    /* ─── BASE ───────────────────────────────────────────────── */
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    p {
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      line-height: 1.85;
+    }
+
+    strong { color: var(--text); font-weight: 600; }
+
+    /* ─── HEADER ─────────────────────────────────────────────── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      height: var(--header-h);
+      background: var(--sidebar-bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 32px;
+    }
+
+    .site-header .badge {
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .site-header h1 {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .site-header h1 strong {
+      color: var(--text);
+    }
+
+    .header-tags {
+      margin-left: auto;
+      display: flex;
+      gap: 8px;
+    }
+
+    .htag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    /* ─── LAYOUT ─────────────────────────────────────────────── */
+    .layout {
+      display: flex;
+      min-height: calc(100vh - var(--header-h));
+    }
+
+    /* ─── SIDEBAR ────────────────────────────────────────────── */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      position: sticky;
+      top: var(--header-h);
+      height: calc(100vh - var(--header-h));
+      overflow-y: auto;
+      padding: 20px 0 40px;
+    }
+
+    .sidebar::-webkit-scrollbar { width: 3px; }
+    .sidebar::-webkit-scrollbar-track { background: transparent; }
+    .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    .nav-group-title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: var(--text-muted);
+      padding: 16px 20px 6px;
+      opacity: 0.6;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-left: 3px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      background: rgba(255,255,255,0.04);
+      border-left-color: var(--border);
+    }
+
+    .nav-link.active {
+      color: var(--text);
+      border-left-color: var(--accent);
+      background: rgba(220,38,38,0.08);
+    }
+
+    .nav-link .nav-num {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--accent);
+      opacity: 0.7;
+      width: 20px;
+      flex-shrink: 0;
+    }
+
+    .nav-link.active .nav-num { opacity: 1; }
+
+    .nav-hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 10px 0;
+      opacity: 0.5;
+    }
+
+    /* ─── CONTENT ────────────────────────────────────────────── */
+    .content {
+      flex: 1;
+      padding: 52px 72px 80px;
+      max-width: 880px;
+    }
+
+    /* ─── SECTIONS ───────────────────────────────────────────── */
+    .section {
+      margin-bottom: 88px;
+      scroll-margin-top: calc(var(--header-h) + 20px);
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .section > h2 {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-intro {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.9;
+      margin-bottom: 36px;
+      max-width: 720px;
+    }
+
+    h3 {
+      font-family: var(--font-sans);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 36px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h3::before {
+      content: '';
+      display: inline-block;
+      width: 3px;
+      height: 18px;
+      background: var(--accent);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    /* ─── INLINE CODE ────────────────────────────────────────── */
+    code:not(pre code) {
+      background: var(--surface);
+      color: var(--yellow);
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      border: 1px solid var(--border);
+    }
+
+    /* ─── CODE BLOCKS ────────────────────────────────────────── */
+    .code-block {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 18px 0 28px;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .code-header .filename {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .code-header .filename::before {
+      content: '●';
+      color: var(--accent);
+      font-size: 8px;
+    }
+
+    .lang-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--border);
+      color: var(--text-muted);
+    }
+
+    .code-block pre {
+      margin: 0;
+      padding: 22px 20px;
+      overflow-x: auto;
+    }
+
+    .code-block pre code {
+      font-family: var(--font-mono) !important;
+      font-size: 12.5px !important;
+      line-height: 1.85 !important;
+      background: transparent !important;
+      padding: 0 !important;
+      border: none !important;
+      color: inherit !important;
+    }
+
+    /* ─── CALLOUTS ───────────────────────────────────────────── */
+    .callout {
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 18px 0;
+      border-left: 3px solid;
+      font-size: 13.5px;
+      line-height: 1.75;
+    }
+
+    .callout-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 7px;
+    }
+
+    .callout.tip    { background: rgba(22,163,74,0.07);   border-color: var(--green); color: #bbf7d0; }
+    .callout.info   { background: rgba(59,130,246,0.07);  border-color: var(--blue);  color: #bfdbfe; }
+    .callout.warn   { background: rgba(234,179,8,0.07);   border-color: #ca8a04;       color: #fef08a; }
+    .callout.red    { background: rgba(220,38,38,0.07);   border-color: var(--accent); color: #fecaca; }
+
+    /* ─── CARDS ──────────────────────────────────────────────── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 18px 16px;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover { border-color: var(--accent); }
+
+    .card-icon { font-size: 22px; margin-bottom: 10px; }
+
+    .card h4 {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text);
+      margin: 0 0 6px;
+    }
+
+    .card p {
+      font-size: 12.5px;
+      margin: 0;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ─── FILE TREE ──────────────────────────────────────────── */
+    .file-tree {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 24px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 2.1;
+      margin: 18px 0;
+    }
+
+    .ft-folder  { color: #79c0ff; }
+    .ft-html    { color: #ffa657; }
+    .ft-js      { color: var(--yellow); }
+    .ft-css     { color: #a78bfa; }
+    .ft-md      { color: #56d364; }
+    .ft-comment { color: var(--text-muted); font-size: 11.5px; }
+
+    /* ─── STEPS ──────────────────────────────────────────────── */
+    .steps { display: flex; flex-direction: column; gap: 16px; margin: 20px 0; }
+
+    .step { display: flex; gap: 14px; align-items: flex-start; }
+
+    .step-num {
+      background: var(--accent);
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-content h4 {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 4px;
+    }
+
+    .step-content p { font-size: 13.5px; margin: 0; }
+
+    /* ─── TABLES ─────────────────────────────────────────────── */
+    .mtable {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin: 16px 0 28px;
+    }
+
+    .mtable thead th {
+      background: var(--surface);
+      color: var(--text);
+      padding: 11px 16px;
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mtable tbody td {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      vertical-align: top;
+    }
+
+    .mtable tbody td:first-child {
+      font-family: var(--font-mono);
+      color: var(--yellow);
+      font-size: 12.5px;
+    }
+
+    .mtable tbody tr:hover td { background: rgba(255,255,255,0.02); }
+
+    /* ─── FLOW DIAGRAM ───────────────────────────────────────── */
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 18px 0;
+    }
+
+    .fb {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .fb.red { border-color: var(--accent); color: var(--accent); }
+    .fb.green { border-color: var(--green); color: #86efac; }
+    .fa { color: var(--text-muted); font-size: 16px; }
+
+    /* ─── TAGS ───────────────────────────────────────────────── */
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 24px; }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text-muted);
+    }
+
+    /* ─── CONVENTION BADGE ───────────────────────────────────── */
+    .conv-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .conv-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 4px;
+      min-width: 110px;
+      text-align: center;
+    }
+
+    .cb-camel  { background: rgba(241,224,90,0.12); color: var(--yellow); }
+    .cb-pascal { background: rgba(59,130,246,0.12); color: #93c5fd; }
+    .cb-kebab  { background: rgba(86,211,100,0.12); color: #86efac; }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    .site-footer {
+      background: var(--sidebar-bg);
+      border-top: 1px solid var(--border);
+      padding: 28px 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .site-footer .accent { color: var(--accent); }
+
+    /* ─── SCROLLBAR GLOBAL ───────────────────────────────────── */
+    ::-webkit-scrollbar { width: 8px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .sidebar { display: none; }
+      .content { padding: 32px 24px 60px; }
+      .site-header { padding: 0 20px; }
+      .header-tags { display: none; }
+      .site-footer { padding: 24px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     HEADER
+════════════════════════════════════════════ -->
+<header class="site-header">
+  <span class="badge">Apostila</span>
+  <h1><strong>Sistema ToDo</strong> &nbsp;—&nbsp; HTML, CSS &amp; JavaScript</h1>
+  <div class="header-tags">
+    <span class="htag">HTML5</span>
+    <span class="htag">CSS3</span>
+    <span class="htag">Vanilla JS</span>
+  </div>
+</header>
+
+<div class="layout">
+
+<!-- ═══════════════════════════════════════════
+     SIDEBAR
+════════════════════════════════════════════ -->
+<nav class="sidebar">
+  <span class="nav-group-title">Visão Geral</span>
+  <a class="nav-link active" href="#s1">
+    <span class="nav-num">01</span> Introdução
+  </a>
+  <a class="nav-link" href="#s2">
+    <span class="nav-num">02</span> Estrutura do Projeto
+  </a>
+
+  <hr class="nav-hr">
+  <span class="nav-group-title">Arquivos</span>
+  <a class="nav-link" href="#s3">
+    <span class="nav-num">03</span> index.html
+  </a>
+  <a class="nav-link" href="#s4">
+    <span class="nav-num">04</span> style.css
+  </a>
+  <a class="nav-link" href="#s5">
+    <span class="nav-num">05</span> main.js
+  </a>
+  <a class="nav-link" href="#s6">
+    <span class="nav-num">06</span> Componentes
+  </a>
+
+  <hr class="nav-hr">
+  <span class="nav-group-title">Referência</span>
+  <a class="nav-link" href="#s7">
+    <span class="nav-num">07</span> DOM &amp; Eventos
+  </a>
+  <a class="nav-link" href="#s8">
+    <span class="nav-num">08</span> Métodos &amp; Propriedades
+  </a>
+  <a class="nav-link" href="#s9">
+    <span class="nav-num">09</span> Fluxo da Aplicação
+  </a>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     MAIN CONTENT
+════════════════════════════════════════════ -->
+<main class="content">
+
+
+<!-- ── SEÇÃO 01: INTRODUÇÃO ─────────────────────────────── -->
+<section class="section" id="s1">
+  <div class="section-label">Seção 01</div>
+  <h2>Introdução</h2>
+  <p class="section-intro">
+    Este projeto é um <strong>Sistema de Gerenciamento de Tarefas (ToDo)</strong> desenvolvido
+    com as três tecnologias fundamentais da web: HTML, CSS e JavaScript puro (Vanilla JS).
+    Ele serve como base para entender como essas linguagens se complementam para criar
+    uma aplicação interativa e dinâmica.
+  </p>
+
+  <h3>O que o projeto faz?</h3>
+  <p>
+    O usuário digita o nome de uma tarefa no campo de texto e clica em <strong>"Novo Item"</strong>.
+    A tarefa é adicionada dinamicamente a uma lista. Cada tarefa pode ser marcada como concluída
+    (botão verde) ou removida da lista (botão vermelho), sem que a página recarregue.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">📄</div>
+      <h4>HTML</h4>
+      <p>Define a <strong>estrutura</strong> dos elementos: formulário, lista, botões, painéis.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎨</div>
+      <h4>CSS</h4>
+      <p>Define a <strong>aparência</strong>: cores, espaçamentos, layout e animações.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <h4>JavaScript</h4>
+      <p>Define o <strong>comportamento</strong>: cria elementos, responde a cliques, manipula o DOM.</p>
+    </div>
+  </div>
+
+  <div class="callout info">
+    <div class="callout-title">💡 Boa prática central do projeto</div>
+    Este projeto usa <strong>data attributes</strong> (<code>data-*</code>) no HTML como ponte para o JavaScript.
+    Isso separa a responsabilidade visual (classes CSS) da responsabilidade funcional (seletores JS),
+    deixando o código mais organizado e fácil de manter.
+  </div>
+
+  <h3>Tecnologias utilizadas</h3>
+  <div class="tags">
+    <span class="tag">HTML5</span>
+    <span class="tag">CSS3</span>
+    <span class="tag">JavaScript ES6+</span>
+    <span class="tag">Flexbox</span>
+    <span class="tag">CSS Grid</span>
+    <span class="tag">Space Mono — Google Fonts</span>
+    <span class="tag">BioRhyme — Google Fonts</span>
+    <span class="tag">Arrow Functions</span>
+    <span class="tag">Template Literals</span>
+    <span class="tag">DOM Manipulation</span>
+  </div>
+</section>
+
+
+<!-- ── SEÇÃO 02: ESTRUTURA ──────────────────────────────── -->
+<section class="section" id="s2">
+  <div class="section-label">Seção 02</div>
+  <h2>Estrutura do Projeto</h2>
+  <p class="section-intro">
+    O projeto está organizado separando os arquivos por responsabilidade.
+    Entender essa estrutura é o primeiro passo para navegar pelo código com segurança.
+  </p>
+
+  <div class="file-tree">
+    <span class="ft-folder">sistema_todo/</span><br>
+    &nbsp;&nbsp;&nbsp;├── <span class="ft-html">index.html</span> &nbsp;&nbsp;<span class="ft-comment">← Estrutura da página (o esqueleto)</span><br>
+    &nbsp;&nbsp;&nbsp;├── <span class="ft-js">main.js</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ft-comment">← Lógica principal da aplicação</span><br>
+    &nbsp;&nbsp;&nbsp;├── <span class="ft-md">anotacoes.md</span> &nbsp;<span class="ft-comment">← Glossário e notas do desenvolvedor</span><br>
+    &nbsp;&nbsp;&nbsp;├── <span class="ft-folder">assets/</span><br>
+    &nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;└── <span class="ft-css">style.css</span> &nbsp;&nbsp;<span class="ft-comment">← Toda a estilização visual</span><br>
+    &nbsp;&nbsp;&nbsp;└── <span class="ft-folder">components/</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span class="ft-js">ButtonClear.js</span> &nbsp;&nbsp;&nbsp;<span class="ft-comment">← Componente: botão de remover tarefa</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── <span class="ft-js">ButtonCompleted.js</span> <span class="ft-comment">← Componente: botão de concluir tarefa</span>
+  </div>
+
+  <h3>Separação de Responsabilidades</h3>
+  <p>
+    Cada arquivo tem <strong>uma única função clara</strong>. Essa prática — chamada
+    de <em>Separation of Concerns</em> — facilita manutenção, leitura e evolução do código.
+  </p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h4>index.html — O esqueleto</h4>
+        <p>Define <strong>quais elementos existem</strong> na página. É a "planta baixa" do projeto. Sem CSS ou JS, a página ainda renderiza, só que sem estilo e sem comportamento.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h4>assets/style.css — A aparência</h4>
+        <p>Define <strong>como os elementos se parecem</strong>. Cores, tamanhos, fontes, posicionamento. Alterar o CSS não quebra a lógica JS.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h4>main.js — O comportamento</h4>
+        <p>Define <strong>o que acontece</strong> quando o usuário interage. Lógica, eventos e manipulação do DOM em resposta às ações do usuário.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h4>components/ — Peças reutilizáveis</h4>
+        <p>Partes da interface encapsuladas em funções. Podem ser chamadas em múltiplos lugares sem duplicar código.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── SEÇÃO 03: HTML ────────────────────────────────────── -->
+<section class="section" id="s3">
+  <div class="section-label">Seção 03</div>
+  <h2>index.html</h2>
+  <p class="section-intro">
+    O arquivo HTML é a fundação de tudo. Ele define todos os elementos visuais que o
+    navegador vai renderizar. Vamos analisar cada parte com explicações linha a linha.
+  </p>
+
+  <h3>O cabeçalho — &lt;head&gt;</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <span class="filename">index.html</span>
+      <span class="lang-badge">HTML</span>
+    </div>
+    <pre><code class="language-html">&lt;!DOCTYPE html&gt;                &lt;!-- Instrui o navegador a usar o modo HTML5 (obrigatório) --&gt;
+&lt;html lang="en"&gt;               &lt;!-- Elemento raiz de todo o documento --&gt;
+                               &lt;!-- lang="en" informa o idioma para leitores de tela e SEO --&gt;
+
+&lt;head&gt;                         &lt;!-- Metadados: não aparecem na tela, mas configuram a página --&gt;
+
+  &lt;meta charset="UTF-8"&gt;       &lt;!-- Define a codificação de caracteres --&gt;
+                               &lt;!-- UTF-8 suporta acentos, emojis e caracteres especiais --&gt;
+
+  &lt;meta name="viewport"        &lt;!-- Configuração essencial para responsividade mobile --&gt;
+    content="width=device-width,   &lt;!-- Largura = largura real do dispositivo --&gt;
+    initial-scale=1.0"&gt;            &lt;!-- Zoom inicial = 1 (sem zoom) --&gt;
+
+  &lt;title&gt;To Do&lt;/title&gt;         &lt;!-- Texto exibido na aba do navegador e nos favoritos --&gt;
+
+  &lt;link rel="stylesheet"       &lt;!-- Conecta um arquivo externo de estilo --&gt;
+    href="assets/style.css"&gt;   &lt;!-- Caminho relativo até o arquivo CSS --&gt;
+
+&lt;/head&gt;</code></pre>
+  </div>
+
+  <h3>O corpo — &lt;body&gt;</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <span class="filename">index.html</span>
+      <span class="lang-badge">HTML</span>
+    </div>
+    <pre><code class="language-html">&lt;body&gt;
+
+  &lt;div class="container"&gt;          &lt;!-- Container principal que ativa o layout Flexbox --&gt;
+                                   &lt;!-- Divide a tela em painel esquerdo e direito --&gt;
+
+    &lt;!-- ─── PAINEL ESQUERDO ─── --&gt;
+    &lt;div class="left-panel"&gt;       &lt;!-- Lado esquerdo: formulário de criação + lista --&gt;
+
+      &lt;form action="#" class="todo-form"&gt;
+        &lt;!-- action="#" aponta para a própria página --&gt;
+        &lt;!-- Evita redirecionamento; mas o JS usa preventDefault() de qualquer forma --&gt;
+
+        &lt;h1 class="title"&gt;ToDo&lt;/h1&gt;
+        &lt;!-- Título principal, estilizado com a fonte BioRhyme --&gt;
+
+        &lt;input
+          type="text"          &lt;!-- Campo de digitação de texto comum --&gt;
+          data-form-input      &lt;!-- SELETOR PARA O JS: document.querySelector('[data-form-input]') --&gt;
+          class="input"        &lt;!-- SELETOR PARA O CSS: estiliza a aparência do campo --&gt;
+          placeholder="Digite uma nova tarefa"&gt;
+          &lt;!-- placeholder: texto cinza que some quando o usuário começa a digitar --&gt;
+
+        &lt;button
+          data-form-button     &lt;!-- SELETOR PARA O JS: o addEventListener escuta este botão --&gt;
+          class="btn"&gt;         &lt;!-- SELETOR PARA O CSS: estiliza o botão vermelho --&gt;
+          Novo Item
+        &lt;/button&gt;
+
+      &lt;/form&gt;
+
+      &lt;ul data-ul class="list"&gt;
+        &lt;!-- Lista vazia no HTML — o JS vai inserir &lt;li&gt; aqui dinamicamente --&gt;
+        &lt;!-- data-ul: seletor JS para encontrar esta lista --&gt;
+        &lt;!-- class="list": seletor CSS para estilização --&gt;
+      &lt;/ul&gt;
+
+    &lt;/div&gt;
+
+
+    &lt;!-- ─── PAINEL DIREITO ─── --&gt;
+    &lt;div class="right-panel"&gt;      &lt;!-- Lado direito: textos informativos e decoração --&gt;
+
+      &lt;h2 class="info-title"&gt;Lista de Tarefas&lt;/h2&gt;
+
+      &lt;p class="info-text"&gt;
+        Organize suas tarefas diárias com eficiência!
+      &lt;/p&gt;
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+  &lt;script src="main.js"&gt;&lt;/script&gt;
+  &lt;!-- ⚠️ SEMPRE no final do &lt;body&gt;, antes de &lt;/body&gt; --&gt;
+  &lt;!-- Garante que todo o HTML já foi "lido" pelo navegador --&gt;
+  &lt;!-- antes do JavaScript tentar selecionar os elementos --&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-title">⚠️ Por que o &lt;script&gt; fica no final do &lt;body&gt;?</div>
+    O navegador lê o HTML de <strong>cima para baixo</strong>. Se o <code>&lt;script&gt;</code> estivesse
+    no <code>&lt;head&gt;</code>, o JavaScript executaria antes dos elementos HTML existirem — e chamadas
+    como <code>document.querySelector('[data-ul]')</code> retornariam <code>null</code>,
+    quebrando a aplicação silenciosamente.
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-title">💡 data-* vs classes CSS: por que separar?</div>
+    Classes como <code>.btn</code> e <code>.input</code> existem para o CSS.
+    Se o JavaScript usasse essas mesmas classes como seletores, renomear
+    uma classe por motivos visuais quebraria o JS também. Os <code>data-*</code>
+    existem <strong>somente para o JavaScript</strong> — as duas responsabilidades ficam independentes.
+  </div>
+</section>
+
+
+<!-- ── SEÇÃO 04: CSS ─────────────────────────────────────── -->
+<section class="section" id="s4">
+  <div class="section-label">Seção 04</div>
+  <h2>assets/style.css</h2>
+  <p class="section-intro">
+    O arquivo CSS controla toda a aparência visual do projeto. Está organizado em
+    blocos comentados por responsabilidade: Reset, Fontes, Layout, Painéis, Formulário,
+    Lista e Botões.
+  </p>
+
+  <h3>Reset e configuração global</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <span class="filename">assets/style.css</span>
+      <span class="lang-badge">CSS</span>
+    </div>
+    <pre><code class="language-css">/* ── Reset ─────────────────────────────────── */
+* {                           /* O seletor * seleciona TODOS os elementos da página */
+  margin: 0;                  /* Remove as margens padrão que os navegadores aplicam */
+  padding: 0;                 /* Remove o padding padrão (ex: &lt;ul&gt; tem padding nativo) */
+  box-sizing: border-box;     /* padding e border ficam DENTRO do tamanho declarado */
+}                             /* Ex: width:200px + padding:20px = continua sendo 200px */
+
+/* ── Fontes ─────────────────────────────────── */
+body {
+  font-family: "Space Mono", monospace; /* Fonte principal: monoespaçada do Google Fonts */
+  background-color: #000;               /* Fundo preto em toda a página */
+  color: #fff;                          /* Cor de texto padrão: branco */
+}</code></pre>
+  </div>
+
+  <div class="callout info">
+    <div class="callout-title">ℹ️ O que é box-sizing: border-box?</div>
+    Por padrão (content-box), ao declarar <code>width: 300px; padding: 20px</code>, o elemento
+    fica com <strong>340px</strong> de largura real. Com <code>border-box</code>, o padding é
+    absorvido <em>de dentro</em> dos 300px, mantendo a largura declarada. É uma das regras
+    mais importantes do CSS moderno e geralmente é aplicada com o reset universal <code>*</code>.
+  </div>
+
+  <h3>Layout com Flexbox</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <span class="filename">assets/style.css</span>
+      <span class="lang-badge">CSS</span>
+    </div>
+    <pre><code class="language-css">/* ── Layout ─────────────────────────────────── */
+.container {
+  display: flex;          /* Ativa o Flexbox: filhos ficam lado a lado por padrão */
+  min-height: 100vh;      /* Altura mínima = 100% da viewport (tela visível) */
+}                         /* Os painéis sempre preenchem pelo menos a tela inteira */
+
+/* Regras compartilhadas pelos dois painéis */
+.left-panel,
+.right-panel {
+  flex: 1;                /* Cada painel cresce e encolhe igualmente */
+                          /* flex: 1 é atalho para flex-grow:1, flex-shrink:1, flex-basis:0 */
+  padding: 3rem 2rem;     /* Espaçamento interno: 3rem vertical, 2rem horizontal */
+  display: flex;          /* Os painéis também são containers Flexbox internamente */
+  flex-direction: column; /* Filhos empilhados verticalmente (formulário em coluna) */
+  justify-content: center; /* Centraliza os filhos no eixo vertical */
+}</code></pre>
+  </div>
+
+  <h3>Painel Esquerdo</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <span class="filename">assets/style.css</span>
+      <span class="lang-badge">CSS</span>
+    </div>
+    <pre><code class="language-css">/* ── Painel Esquerdo ─────────────────────────── */
+.left-panel {
+  background-color: #000;      /* Fundo preto puro */
+  width: 50%;                  /* Ocupa metade da largura do .container */
+  padding: 60px 40px;          /* Espaçamento interno mais generoso (sobrescreve o valor base) */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;         /* Centraliza filhos horizontalmente (eixo cruzado no flex-column) */
+}
+
+/* Título "ToDo" */
+.title {
+  font-family: "BioRhyme", serif;                    /* Fonte diferente: cria contraste com o restante */
+  font-size: 32px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2); /* Linha separadora sutil abaixo do título */
+  padding-bottom: 10px;                              /* Espaço entre texto e a linha */
+  color: #fff;
+}
+
+/* Formulário */
+.todo-form {
+  display: flex;
+  flex-direction: column; /* Input e botão ficam empilhados verticalmente */
+  gap: 16px;              /* gap: espaço uniforme entre todos os filhos do flex */
+  width: 100%;
+  max-width: 400px;       /* Evita que o formulário fique muito largo em telas grandes */
+}</code></pre>
+  </div>
+
+  <h3>Input e Botão</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <span class="filename">assets/style.css</span>
+      <span class="lang-badge">CSS</span>
+    </div>
+    <pre><code class="language-css">/* ── Campo de texto ─────────────────────────── */
+.input {
+  background-color: #1f2937;   /* Cinza escuro — contrasta com o fundo preto */
+  border: 1px solid #4b5563;   /* Borda cinza média para definir o campo */
+  color: #fff;                 /* Texto digitado em branco */
+  padding: 12px 16px;          /* Espaçamento interno: confortável para digitar */
+  border-radius: 8px;          /* Cantos levemente arredondados */
+  font-size: 16px;             /* Evita que o iOS faça zoom ao focar (threshold = 16px) */
+}
+
+/* ── Botão principal ────────────────────────── */
+.btn {
+  background-color: #dc2626;  /* Vermelho vibrante como cor de destaque */
+  color: #fff;
+  padding: 12px;
+  border: none;               /* Remove a borda padrão de botões no navegador */
+  border-radius: 999px;       /* Valor alto = formato "pílula" (totalmente arredondado) */
+  font-size: 16px;
+  cursor: pointer;            /* Muda o cursor para mãozinha ao passar em cima */
+  transition: background 0.3s; /* Animação suave na transição de cor no hover */
+}
+
+.btn:hover {
+  background-color: #b91c1c;  /* Tom mais escuro no hover: feedback visual ao usuário */
+}</code></pre>
+  </div>
+
+  <h3>Lista de Tarefas</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <span class="filename">assets/style.css</span>
+      <span class="lang-badge">CSS</span>
+    </div>
+    <pre><code class="language-css">/* ── Lista ──────────────────────────────────── */
+.list {
+  margin-top: 32px;
+  list-style: none;         /* Remove os marcadores (bolinhas) padrão de &lt;ul&gt; */
+  padding: 0;
+  display: flex;
+  flex-direction: column;   /* Tarefas empilhadas verticalmente */
+  gap: 16px;                /* Espaço entre cada item da lista */
+  width: 100%;
+  max-width: 400px;
+}
+
+/* ── Cada item da tarefa ─────────────────────── */
+.task {
+  display: grid;                          /* Grid para organizar conteúdo em colunas */
+  grid-template-columns: 1fr auto auto;   /* Coluna 1: texto (flexível) | Col 2 e 3: botões (tamanho do conteúdo) */
+  align-items: center;                    /* Centraliza verticalmente no eixo cruzado do grid */
+  gap: 10px;
+  background-color: #111827;   /* Cinza muito escuro */
+  border: 1px solid #374151;   /* Borda sutil para delimitar o card */
+  border-radius: 8px;
+  padding: 12px;
+}
+
+/* ── Texto da tarefa ────────────────────────── */
+.content {
+  color: #f9fafb;          /* Branco levemente off-white */
+  font-size: 15px;
+  line-height: 22px;
+  overflow-wrap: anywhere; /* Quebra palavras muito longas para não vazar do container */
+}</code></pre>
+  </div>
+
+  <div class="callout info">
+    <div class="callout-title">ℹ️ grid-template-columns: 1fr auto auto</div>
+    Esta declaração cria 3 colunas: a primeira (<code>1fr</code>) é flexível e absorve o
+    espaço disponível (o texto da tarefa). As outras duas (<code>auto</code>) têm apenas o
+    tamanho do seu conteúdo (os botões). Assim os botões sempre ficam no lado direito sem
+    precisar de posicionamento absoluto.
+  </div>
+
+  <h3>Estado "Concluído"</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <span class="filename">assets/style.css</span>
+      <span class="lang-badge">CSS</span>
+    </div>
+    <pre><code class="language-css">/* Aplicado quando o JavaScript adiciona a classe "done" ao &lt;li&gt; */
+.task.done {
+  border-color: #16a34a;       /* Borda verde sinaliza que está concluída */
+  background-color: #102018;   /* Fundo levemente verde-escuro */
+}
+
+/* Seletor descendente: .content que esteja dentro de um .task.done */
+.task.done .content {
+  color: #9ca3af;              /* Texto apagado (cinza) */
+  text-decoration: line-through; /* Risco no meio do texto */
+}</code></pre>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-title">💡 Seletor composto .task.done (sem espaço)</div>
+    <code>.task.done</code> (sem espaço entre as classes) seleciona elementos que possuem
+    <strong>ambas</strong> as classes ao mesmo tempo. Já <code>.task .done</code> (com espaço)
+    selecionaria um elemento com classe <code>done</code> que é <em>descendente</em> de um
+    elemento com classe <code>task</code> — coisas muito diferentes!
+  </div>
+
+  <h3>Botões das Tarefas</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <span class="filename">assets/style.css</span>
+      <span class="lang-badge">CSS</span>
+    </div>
+    <pre><code class="language-css">/* ── Base compartilhada pelos dois botões de ação ─── */
+.task-button {
+  color: #fff;
+  border: none;
+  border-radius: 999px;      /* Formato pílula */
+  padding: 8px 12px;
+  font-size: 13px;
+  font-family: inherit;      /* Herda a fonte Space Mono definida no body */
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s; /* Anima fundo E posição */
+}
+
+.task-button:hover {
+  transform: translateY(-1px); /* Sobe 1px no hover — efeito visual de "lift" */
+}
+
+/* ── Botão verde: concluir ──────────────────── */
+.check-button {
+  background-color: #16a34a;  /* Verde */
+}
+.check-button:hover {
+  background-color: #15803d;  /* Verde mais escuro no hover */
+}
+
+/* ── Botão vermelho: deletar ────────────────── */
+.delete-button {
+  background-color: #dc2626;  /* Vermelho — mesmo usado no botão principal */
+}
+.delete-button:hover {
+  background-color: #b91c1c;
+}</code></pre>
+  </div>
+
+  <h3>Painel Direito</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <span class="filename">assets/style.css</span>
+      <span class="lang-badge">CSS</span>
+    </div>
+    <pre><code class="language-css">/* ── Painel Direito ─────────────────────────── */
+.right-panel {
+  width: 50%;
+  padding: 60px 40px;
+
+  /* Gradiente escuro aplicado SOBRE uma imagem de fundo */
+  /* linear-gradient cria uma sobreposição para escurecer a foto */
+  background: linear-gradient(
+      rgba(0, 0, 0, 0.7),    /* Camada preta 70% de opacidade no topo */
+      rgba(0, 0, 0, 0.9)     /* Camada preta 90% de opacidade embaixo */
+    ),
+    url('../img/movies-bg.jpg') no-repeat center center;
+    /* Imagem posicionada ao centro e sem repetição */
+
+  background-size: cover;    /* Imagem cobre TODO o painel sem distorção */
+  color: #f3f4f6;            /* Texto levemente off-white */
+  position: relative;        /* Necessário para posicionar filhos com position: absolute */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}</code></pre>
+  </div>
+</section>
+
+
+<!-- ── SEÇÃO 05: JAVASCRIPT ──────────────────────────────── -->
+<section class="section" id="s5">
+  <div class="section-label">Seção 05</div>
+  <h2>main.js</h2>
+  <p class="section-intro">
+    O arquivo JavaScript é onde toda a interatividade acontece. Ele conecta as ações
+    do usuário (clicar num botão) à manipulação dinâmica do DOM (adicionar elementos na página).
+  </p>
+
+  <h3>A função criarTarefa</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <span class="filename">main.js</span>
+      <span class="lang-badge">JavaScript</span>
+    </div>
+    <pre><code class="language-javascript">// Arrow function: sintaxe moderna (ES6+) para declarar funções
+// A função recebe automaticamente o objeto "evento" gerado pelo clique
+const criarTarefa = (evento) => {
+
+    evento.preventDefault();
+    // Impede o comportamento PADRÃO do formulário HTML
+    // Sem isso: o navegador recarregaria a página ao clicar no botão
+    // (comportamento padrão de &lt;form&gt; com &lt;button&gt; dentro)
+
+    const list = document.querySelector('[data-ul]');
+    // querySelector: seleciona o PRIMEIRO elemento que bate com o seletor CSS
+    // '[data-ul]' seleciona qualquer elemento que TENHA o atributo data-ul
+    // Resultado: referência ao &lt;ul data-ul class="list"&gt; do HTML
+
+    const input = document.querySelector('[data-form-input]');
+    // Seleciona o &lt;input data-form-input&gt; pelo mesmo mecanismo
+
+    const values = input.value;
+    // .value é uma propriedade que lê o texto digitado pelo usuário
+    // Ex: se o usuário digitou "Comprar pão", values = "Comprar pão"
+
+    const task = document.createElement('li');
+    // Cria um novo elemento &lt;li&gt; em MEMÓRIA (ainda não aparece na página)
+    // É como criar um rascunho antes de publicar
+
+    task.classList.add('task');
+    // .classList acessa a lista de classes CSS do elemento
+    // .add() adiciona a classe "task" ao &lt;li&gt;
+    // Resultado atual: &lt;li class="task"&gt;&lt;/li&gt;
+
+    const content = `&lt;p class="content"&gt;${values}&lt;/p&gt;`;
+    // Template Literal (delimitado por acento grave `)
+    // Permite montar strings com HTML embutido
+    // ${values} é INTERPOLAÇÃO: o JS substitui ${values} pelo conteúdo da variável
+    // Ex: content = '&lt;p class="content"&gt;Comprar pão&lt;/p&gt;'
+
+    task.innerHTML = content;
+    // .innerHTML insere uma string HTML DENTRO do elemento
+    // Resultado: &lt;li class="task"&gt;&lt;p class="content"&gt;Comprar pão&lt;/p&gt;&lt;/li&gt;
+
+    list.appendChild(task);
+    // .appendChild() insere o &lt;li&gt; como ÚLTIMO FILHO da &lt;ul&gt;
+    // SÓ AQUI o elemento se torna visível na página
+
+    input.value = " ";
+    // Limpa o campo de texto após adicionar a tarefa
+    // O usuário já pode digitar a próxima tarefa
+}</code></pre>
+  </div>
+
+  <h3>O addEventListener — Conectando tudo</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <span class="filename">main.js</span>
+      <span class="lang-badge">JavaScript</span>
+    </div>
+    <pre><code class="language-javascript">// ─── FÓRMULA do addEventListener ─────────────────────────────────
+//
+//   onde_vai_acontecer.addEventListener('qual_evento', o_que_executar)
+//
+//   onde    → qual elemento "escuta" a ação do usuário
+//   quando  → o nome do evento: 'click', 'input', 'submit', etc.
+//   o quê   → função chamada quando o evento ocorrer
+// ─────────────────────────────────────────────────────────────────
+
+const novaTarefa = document.querySelector('[data-form-button]');
+// Seleciona o botão pelo data attribute
+// Guarda a referência em uma constante para reutilizar
+
+novaTarefa.addEventListener('click', criarTarefa);
+// Registra um "ouvinte" no botão
+// Quando o usuário clicar → criarTarefa() é chamada automaticamente
+// Passamos a REFERÊNCIA da função (sem parênteses): criarTarefa
+// Se fosse criarTarefa(), executaria imediatamente (errado!)</code></pre>
+  </div>
+
+  <div class="callout red">
+    <div class="callout-title">⚠️ Referência vs. Execução de função</div>
+    <code>addEventListener('click', criarTarefa)</code> — correto: passa a <strong>referência</strong> da função. O JS vai chamá-la quando o evento ocorrer.<br><br>
+    <code>addEventListener('click', criarTarefa())</code> — errado: os parênteses executam
+    a função <strong>imediatamente</strong>, e o resultado (<code>undefined</code>) é registrado como handler.
+  </div>
+
+  <h3>Arrow Function vs Function tradicional</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <span class="filename">Comparação — main.js (comentários do autor)</span>
+      <span class="lang-badge">JavaScript</span>
+    </div>
+    <pre><code class="language-javascript">// ─── FUNÇÃO TRADICIONAL ───────────────────────────────────────────
+function somar(numero1, numero2) {
+    console.log(numero1 + numero2); // Requer a palavra-chave function
+}                                    // Pode ser chamada ANTES de ser declarada (hoisting)
+
+// ─── ARROW FUNCTION equivalente ──────────────────────────────────
+const somar = (numero1, numero2) => console.log(numero1 + numero2);
+// Mais curta: sem "function", sem "{}", sem "return" (expressão única)
+// NÃO tem hoisting: deve ser declarada antes de ser usada
+
+// ─── ARROW FUNCTION com múltiplas linhas (como criarTarefa) ──────
+const criarTarefa = (evento) => {
+    // Quando precisa de mais de uma instrução,
+    // usa-se {} e cada linha termina com ;
+    evento.preventDefault();
+    // ...
+}</code></pre>
+  </div>
+
+  <h3>Passo a passo: o que acontece ao clicar?</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h4>Usuário clica no botão "Novo Item"</h4>
+        <p>O navegador detecta o clique e dispara o evento. O <code>addEventListener</code> estava esperando por isso e chama <code>criarTarefa(evento)</code>.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h4>evento.preventDefault() cancela o reload</h4>
+        <p>O formulário não redireciona nem recarrega a página. A execução do JavaScript continua normalmente.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h4>querySelector localiza os elementos</h4>
+        <p>A função encontra a <code>&lt;ul&gt;</code> via <code>[data-ul]</code> e o <code>&lt;input&gt;</code> via <code>[data-form-input]</code>, guardando as referências.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h4>Novo &lt;li&gt; é criado em memória</h4>
+        <p><code>createElement('li')</code> cria o elemento mas ainda não o adiciona à página. Ele existe só em RAM.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <h4>Classe e HTML são atribuídos ao &lt;li&gt;</h4>
+        <p><code>classList.add('task')</code> adiciona o estilo. <code>innerHTML = content</code> insere o texto da tarefa dentro do <code>&lt;li&gt;</code>.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-content">
+        <h4>Tarefa aparece na tela</h4>
+        <p><code>appendChild(task)</code> insere o <code>&lt;li&gt;</code> dentro da <code>&lt;ul&gt;</code> — este é o momento exato em que o usuário vê a tarefa aparecer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── SEÇÃO 06: COMPONENTES ─────────────────────────────── -->
+<section class="section" id="s6">
+  <div class="section-label">Seção 06</div>
+  <h2>Componentes JS</h2>
+  <p class="section-intro">
+    A pasta <code>components/</code> contém arquivos JavaScript destinados a encapsular
+    a criação de elementos reutilizáveis da interface — especificamente os botões
+    de ação de cada tarefa na lista.
+  </p>
+
+  <h3>O conceito de componente</h3>
+  <p>
+    Um <strong>componente</strong> é uma função que cria e retorna um elemento HTML
+    completo e pronto para uso. Ao invés de repetir a lógica de criação de botões
+    em <code>main.js</code>, cada botão é isolado em seu próprio arquivo e importado
+    onde necessário.
+  </p>
+
+  <div class="callout info">
+    <div class="callout-title">ℹ️ Nomenclatura PascalCase para componentes</div>
+    Como anotado em <code>anotacoes.md</code>: funções normais usam <strong>camelCase</strong>
+    (<code>criarTarefa</code>) e componentes usam <strong>PascalCase</strong>
+    (<code>ButtonClear</code>, <code>ButtonCompleted</code>). Essa convenção vem do React
+    e foi adotada aqui como boa prática de organização.
+  </div>
+
+  <h3>ButtonCompleted.js — Botão de concluir</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <span class="filename">components/ButtonCompleted.js</span>
+      <span class="lang-badge">JavaScript</span>
+    </div>
+    <pre><code class="language-javascript">// Componente: cria e retorna o botão de concluir tarefa
+// PascalCase: convenção para componentes (diferencia de funções utilitárias)
+
+const ButtonCompleted = (task) => {
+    // Recebe a &lt;li&gt; da tarefa como argumento para poder modificá-la ao clicar
+
+    const button = document.createElement('button'); // Cria o elemento &lt;button&gt; em memória
+
+    button.classList.add('task-button');   // Classe base: estilos compartilhados pelos botões
+    button.classList.add('check-button'); // Classe específica: cor verde (.check-button no CSS)
+    button.innerText = '✓ Concluir';      // .innerText: define o texto visível do botão
+                                          // (diferente de .innerHTML: só texto, sem HTML)
+
+    button.addEventListener('click', () => {
+        // Arrow function inline: callback executado ao clicar no botão
+
+        task.classList.toggle('done');
+        // .toggle() faz o oposto do estado atual:
+        // Se NÃO tem 'done' → adiciona 'done'   → tarefa fica riscada + borda verde
+        // Se JÁ tem 'done'  → remove 'done'     → tarefa volta ao estado normal
+    });
+
+    return button;
+    // Retorna o &lt;button&gt; pronto para ser inserido dentro da &lt;li&gt; em main.js
+};</code></pre>
+  </div>
+
+  <h3>ButtonClear.js — Botão de remover</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <span class="filename">components/ButtonClear.js</span>
+      <span class="lang-badge">JavaScript</span>
+    </div>
+    <pre><code class="language-javascript">// Componente: cria e retorna o botão de remover tarefa
+// Mesmo padrão do ButtonCompleted, mas com comportamento diferente
+
+const ButtonClear = (task) => {
+    // Recebe a &lt;li&gt; da tarefa como argumento
+
+    const button = document.createElement('button');
+
+    button.classList.add('task-button');    // Classe base compartilhada
+    button.classList.add('delete-button'); // Classe específica: cor vermelha
+    button.innerText = '✕ Remover';
+
+    button.addEventListener('click', () => {
+
+        task.remove();
+        // .remove() remove o próprio elemento do DOM completamente
+        // A &lt;li&gt; some da página — não precisa referenciar o pai
+        //
+        // Forma alternativa (mais antiga):
+        // task.parentElement.removeChild(task)
+        // .parentElement acessa o elemento pai direto (a &lt;ul&gt;)
+        // .removeChild(task) remove o filho especificado
+    });
+
+    return button;
+};</code></pre>
+  </div>
+
+  <h3>Integrando os componentes em main.js</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <span class="filename">main.js — versão com componentes integrados</span>
+      <span class="lang-badge">JavaScript</span>
+    </div>
+    <pre><code class="language-javascript">const criarTarefa = (evento) => {
+    evento.preventDefault();
+
+    const list  = document.querySelector('[data-ul]');
+    const input = document.querySelector('[data-form-input]');
+    const values = input.value;
+
+    const task = document.createElement('li');
+    task.classList.add('task');
+
+    const content = `&lt;p class="content"&gt;${values}&lt;/p&gt;`;
+    task.innerHTML = content;
+    // Neste ponto: &lt;li class="task"&gt;&lt;p class="content"&gt;texto&lt;/p&gt;&lt;/li&gt;
+
+    const btnCompleted = ButtonCompleted(task);
+    // Chama o componente passando o &lt;li&gt; como argumento
+    // O componente retorna um &lt;button&gt; verde já configurado com seu evento
+
+    const btnClear = ButtonClear(task);
+    // Mesmo padrão: retorna um &lt;button&gt; vermelho configurado
+
+    task.appendChild(btnCompleted); // Insere o botão verde dentro do &lt;li&gt;
+    task.appendChild(btnClear);     // Insere o botão vermelho dentro do &lt;li&gt;
+    // Resultado: &lt;li class="task"&gt;
+    //               &lt;p class="content"&gt;texto&lt;/p&gt;
+    //               &lt;button class="task-button check-button"&gt;✓ Concluir&lt;/button&gt;
+    //               &lt;button class="task-button delete-button"&gt;✕ Remover&lt;/button&gt;
+    //            &lt;/li&gt;
+
+    list.appendChild(task);         // Insere a &lt;li&gt; completa na &lt;ul&gt;
+    input.value = "";               // Limpa o campo
+};
+
+const novaTarefa = document.querySelector('[data-form-button]');
+novaTarefa.addEventListener('click', criarTarefa);</code></pre>
+  </div>
+</section>
+
+
+<!-- ── SEÇÃO 07: DOM & EVENTOS ───────────────────────────── -->
+<section class="section" id="s7">
+  <div class="section-label">Seção 07</div>
+  <h2>DOM &amp; Eventos</h2>
+  <p class="section-intro">
+    O <strong>DOM (Document Object Model)</strong> é a representação em memória de todos os
+    elementos HTML da página. O JavaScript acessa e manipula essa representação para
+    criar, modificar e remover elementos em tempo real, sem recarregar a página.
+  </p>
+
+  <h3>document.querySelector — Seletores</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <span class="filename">Conceito — Seletores CSS no JS</span>
+      <span class="lang-badge">JavaScript</span>
+    </div>
+    <pre><code class="language-javascript">// querySelector() retorna o PRIMEIRO elemento que corresponde ao seletor
+// Aceita qualquer seletor CSS válido
+
+document.querySelector('ul')              // Por tag HTML
+document.querySelector('.list')           // Por classe CSS (com ponto)
+document.querySelector('#meu-id')         // Por ID (com #)
+document.querySelector('[data-ul]')       // Por data attribute (com colchetes)
+document.querySelector('[type="text"]')   // Por valor de atributo
+
+// querySelectorAll() retorna TODOS os elementos que correspondem
+const todasAsTarefas = document.querySelectorAll('.task');
+// Retorna uma NodeList (parecida com array) com todos os &lt;li class="task"&gt;</code></pre>
+  </div>
+
+  <h3>O ciclo de vida de um elemento criado</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <span class="filename">Conceito — createElement + appendChild</span>
+      <span class="lang-badge">JavaScript</span>
+    </div>
+    <pre><code class="language-javascript">// ─── FASE 1: Criação em memória ──────────────────────────────────
+const novoItem = document.createElement('li');
+// Cria &lt;li&gt;&lt;/li&gt; apenas em memória RAM
+// NÃO aparece na página ainda
+
+// ─── FASE 2: Configuração ────────────────────────────────────────
+novoItem.classList.add('task');
+// &lt;li class="task"&gt;&lt;/li&gt;
+
+novoItem.innerHTML = '&lt;p class="content"&gt;Minha tarefa&lt;/p&gt;';
+// &lt;li class="task"&gt;&lt;p class="content"&gt;Minha tarefa&lt;/p&gt;&lt;/li&gt;
+
+// ─── FASE 3: Inserção na página ──────────────────────────────────
+const lista = document.querySelector('[data-ul]');
+lista.appendChild(novoItem);
+// SÓ AGORA o elemento aparece para o usuário
+// appendChild() sempre insere como ÚLTIMO FILHO</code></pre>
+  </div>
+
+  <h3>addEventListener — Anatomia completa</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <span class="filename">Conceito — Eventos</span>
+      <span class="lang-badge">JavaScript</span>
+    </div>
+    <pre><code class="language-javascript">// ─── ESTRUTURA ────────────────────────────────────────────────────
+// elemento.addEventListener(tipo_do_evento, função_callback)
+
+const botao = document.querySelector('[data-form-button]');
+
+// Forma 1: função nomeada por referência (usada no projeto)
+botao.addEventListener('click', criarTarefa);
+// Vantagem: função pode ser removida depois com removeEventListener
+
+// Forma 2: arrow function inline
+botao.addEventListener('click', (evento) => {
+    console.log('Clicou!', evento.target); // evento.target = o elemento clicado
+    evento.preventDefault();
+});
+
+// ─── TIPOS DE EVENTOS COMUNS ──────────────────────────────────────
+// 'click'      → usuário clicou com o mouse
+// 'dblclick'   → usuário clicou duas vezes
+// 'input'      → valor do &lt;input&gt; mudou (a cada tecla)
+// 'change'     → valor mudou E o input perdeu o foco
+// 'submit'     → formulário foi enviado
+// 'keydown'    → tecla foi pressionada
+// 'keyup'      → tecla foi solta
+// 'mouseover'  → mouse entrou na área do elemento
+// 'mouseleave' → mouse saiu da área do elemento
+// 'focus'      → elemento recebeu foco (tabulação ou clique)
+// 'blur'       → elemento perdeu o foco</code></pre>
+  </div>
+</section>
+
+
+<!-- ── SEÇÃO 08: MÉTODOS & PROPRIEDADES ─────────────────── -->
+<section class="section" id="s8">
+  <div class="section-label">Seção 08</div>
+  <h2>Métodos &amp; Propriedades</h2>
+  <p class="section-intro">
+    Referência completa dos métodos e propriedades utilizados no projeto,
+    baseada nas anotações do desenvolvedor em <code>anotacoes.md</code>.
+  </p>
+
+  <h3>Métodos do DOM</h3>
+  <table class="mtable">
+    <thead>
+      <tr>
+        <th>Método</th>
+        <th>O que faz</th>
+        <th>Exemplo de uso</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>.createElement()</td>
+        <td>Cria um novo elemento HTML em memória</td>
+        <td><code>document.createElement('li')</code></td>
+      </tr>
+      <tr>
+        <td>.querySelector()</td>
+        <td>Seleciona o primeiro elemento que bate com o seletor CSS</td>
+        <td><code>document.querySelector('[data-ul]')</code></td>
+      </tr>
+      <tr>
+        <td>.querySelectorAll()</td>
+        <td>Retorna todos os elementos que batem com o seletor (NodeList)</td>
+        <td><code>document.querySelectorAll('.task')</code></td>
+      </tr>
+      <tr>
+        <td>.appendChild()</td>
+        <td>Insere um elemento como último filho de outro</td>
+        <td><code>lista.appendChild(task)</code></td>
+      </tr>
+      <tr>
+        <td>.addEventListener()</td>
+        <td>Registra um ouvinte de eventos em um elemento</td>
+        <td><code>btn.addEventListener('click', fn)</code></td>
+      </tr>
+      <tr>
+        <td>.remove()</td>
+        <td>Remove o próprio elemento do DOM completamente</td>
+        <td><code>task.remove()</code></td>
+      </tr>
+      <tr>
+        <td>.preventDefault()</td>
+        <td>Cancela o comportamento padrão do evento (ex: submit)</td>
+        <td><code>evento.preventDefault()</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Propriedades do DOM</h3>
+  <table class="mtable">
+    <thead>
+      <tr>
+        <th>Propriedade</th>
+        <th>O que faz</th>
+        <th>Exemplo de uso</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>.innerHTML</td>
+        <td>Lê ou define o HTML interno de um elemento (interpreta tags)</td>
+        <td><code>task.innerHTML = '&lt;p&gt;texto&lt;/p&gt;'</code></td>
+      </tr>
+      <tr>
+        <td>.innerText</td>
+        <td>Lê ou define apenas o texto (não interpreta tags)</td>
+        <td><code>button.innerText = 'Clique'</code></td>
+      </tr>
+      <tr>
+        <td>.classList</td>
+        <td>Acessa a lista de classes CSS do elemento</td>
+        <td><code>task.classList.add('done')</code></td>
+      </tr>
+      <tr>
+        <td>.value</td>
+        <td>Lê ou define o valor atual de um &lt;input&gt;</td>
+        <td><code>const texto = input.value</code></td>
+      </tr>
+      <tr>
+        <td>.parentElement</td>
+        <td>Acessa o elemento pai direto no DOM</td>
+        <td><code>task.parentElement.removeChild(task)</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Métodos do classList</h3>
+  <table class="mtable">
+    <thead>
+      <tr>
+        <th>Método</th>
+        <th>Comportamento</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>.add('classe')</td>
+        <td>Adiciona a classe. Se já existir, não faz nada (sem duplicatas)</td>
+      </tr>
+      <tr>
+        <td>.remove('classe')</td>
+        <td>Remove a classe. Se não existir, não lança erro</td>
+      </tr>
+      <tr>
+        <td>.toggle('classe')</td>
+        <td>Adiciona se não tiver, remove se tiver. Ideal para estados on/off</td>
+      </tr>
+      <tr>
+        <td>.contains('classe')</td>
+        <td>Retorna <code>true</code> ou <code>false</code> — verifica se a classe existe</td>
+      </tr>
+      <tr>
+        <td>.replace('old','new')</td>
+        <td>Substitui uma classe por outra em uma única operação</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Convenções de nomenclatura</h3>
+  <p>O JavaScript tem convenções fortes de nomenclatura. O projeto segue todas elas:</p>
+
+  <div class="conv-row">
+    <span class="conv-badge cb-camel">camelCase</span>
+    <span><strong>Variáveis, constantes e funções</strong></span>
+    <code>criarTarefa</code> &nbsp; <code>novaTarefa</code> &nbsp; <code>nomeUsuario</code>
+  </div>
+  <div class="conv-row">
+    <span class="conv-badge cb-pascal">PascalCase</span>
+    <span><strong>Componentes</strong></span>
+    <code>ButtonClear</code> &nbsp; <code>ButtonCompleted</code>
+  </div>
+  <div class="conv-row">
+    <span class="conv-badge cb-kebab">kebab-case</span>
+    <span><strong>Data attributes no HTML</strong></span>
+    <code>data-form-input</code> &nbsp; <code>data-form-button</code> &nbsp; <code>data-ul</code>
+  </div>
+</section>
+
+
+<!-- ── SEÇÃO 09: FLUXO DA APLICAÇÃO ─────────────────────── -->
+<section class="section" id="s9">
+  <div class="section-label">Seção 09</div>
+  <h2>Fluxo da Aplicação</h2>
+  <p class="section-intro">
+    Agora que entendemos cada arquivo individualmente, veja como eles se comunicam
+    para entregar a experiência final ao usuário.
+  </p>
+
+  <h3>Diagrama de fluxo: adicionar uma tarefa</h3>
+  <div class="flow">
+    <div class="fb">Usuário digita<br>no input</div>
+    <div class="fa">→</div>
+    <div class="fb">Clica em<br>"Novo Item"</div>
+    <div class="fa">→</div>
+    <div class="fb red">addEventListener<br>'click' dispara</div>
+    <div class="fa">→</div>
+    <div class="fb">criarTarefa()<br>é chamada</div>
+    <div class="fa">→</div>
+    <div class="fb">createElement<br>cria &lt;li&gt;</div>
+    <div class="fa">→</div>
+    <div class="fb">classList e<br>innerHTML configurados</div>
+    <div class="fa">→</div>
+    <div class="fb green">appendChild<br>publica na &lt;ul&gt;</div>
+  </div>
+
+  <h3>Como HTML, CSS e JS se conectam</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <span class="filename">index.html — As três pontes</span>
+      <span class="lang-badge">HTML</span>
+    </div>
+    <pre><code class="language-html">&lt;!-- ─── PONTE 1: CSS importado no &lt;head&gt; ──────────────────────── --&gt;
+&lt;link rel="stylesheet" href="assets/style.css"&gt;
+&lt;!-- Todo elemento com class="..." será estilizado pelo CSS --&gt;
+
+
+&lt;!-- ─── PONTE 2: Elementos com dupla responsabilidade ─────────── --&gt;
+&lt;input
+  data-form-input   &lt;!-- ← Para o JavaScript: document.querySelector('[data-form-input]') --&gt;
+  class="input"&gt;    &lt;!-- ← Para o CSS: .input { background: #1f2937; ... } --&gt;
+
+&lt;button
+  data-form-button  &lt;!-- ← Para o JavaScript: addEventListener escuta este elemento --&gt;
+  class="btn"&gt;      &lt;!-- ← Para o CSS: .btn { background: #dc2626; ... } --&gt;
+  Novo Item
+&lt;/button&gt;
+
+&lt;ul
+  data-ul           &lt;!-- ← Para o JavaScript: lista.appendChild(task) insere aqui --&gt;
+  class="list"&gt;     &lt;!-- ← Para o CSS: .list { gap: 16px; ... } --&gt;
+&lt;/ul&gt;
+
+
+&lt;!-- ─── PONTE 3: JS importado no final do &lt;body&gt; ──────────────── --&gt;
+&lt;script src="main.js"&gt;&lt;/script&gt;
+&lt;!-- Carregado por último: HTML e CSS já processados quando o JS executa --&gt;</code></pre>
+  </div>
+
+  <h3>Resumo do que você aprendeu</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🏗️</div>
+      <h4>HTML semântico</h4>
+      <p>Tags corretas (<code>form</code>, <code>ul</code>, <code>li</code>) e data attributes para separar visual de funcional.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📐</div>
+      <h4>Layout Flexbox</h4>
+      <p>Dividir tela em painéis com <code>display: flex</code> e organizar formulários com <code>flex-direction: column</code>.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h4>CSS Grid</h4>
+      <p>Organizar o conteúdo das tarefas em colunas com <code>grid-template-columns: 1fr auto auto</code>.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔌</div>
+      <h4>Manipulação do DOM</h4>
+      <p>Criar, configurar e inserir elementos com <code>createElement</code>, <code>classList</code> e <code>appendChild</code>.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">👂</div>
+      <h4>Eventos</h4>
+      <p>Responder a ações do usuário com <code>addEventListener</code> e o padrão: onde / quando / o quê.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📦</div>
+      <h4>Componentização</h4>
+      <p>Isolar elementos reutilizáveis em funções PascalCase separadas, evitando repetição de código.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <h4>Arrow Functions</h4>
+      <p>Sintaxe ES6+ concisa: <code>const fn = (arg) =&gt; { }</code> — padrão moderno do JavaScript.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📝</div>
+      <h4>Template Literals</h4>
+      <p>Strings com variáveis embutidas usando acentos graves e <code>${variavel}</code>.</p>
+    </div>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-title">🚀 Próximos passos sugeridos</div>
+    <p style="color: inherit; margin-bottom: 10px;">
+      <strong>1. localStorage</strong> — Persistir as tarefas no navegador.
+      Mesmo após fechar a aba, as tarefas continuam.
+      Use <code>localStorage.setItem('tarefas', JSON.stringify(lista))</code>.
+    </p>
+    <p style="color: inherit; margin-bottom: 10px;">
+      <strong>2. Validação</strong> — Impedir tarefas vazias:
+      <code>if (!values.trim()) return;</code> no início de <code>criarTarefa</code>.
+      <code>.trim()</code> remove espaços em branco das pontas.
+    </p>
+    <p style="color: inherit; margin-bottom: 10px;">
+      <strong>3. Componentes integrados</strong> — Implementar a lógica completa de
+      <code>ButtonClear.js</code> e <code>ButtonCompleted.js</code> e
+      importá-los em <code>main.js</code>.
+    </p>
+    <p style="color: inherit; margin: 0;">
+      <strong>4. Contador</strong> — Exibir o número de tarefas pendentes no painel direito
+      usando <code>document.querySelectorAll('.task:not(.done)').length</code>.
+    </p>
+  </div>
+</section>
+
+
+</main><!-- /content -->
+</div><!-- /layout -->
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer class="site-footer">
+  <span>Apostila — Sistema ToDo &nbsp;·&nbsp; HTML, CSS &amp; JavaScript</span>
+  <span>Desenvolvido por <span class="accent">William Firmino</span></span>
+</footer>
+
+
+<!-- Highlight.js via CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+  // ─── Syntax Highlighting ─────────────────────────────────────
+  document.addEventListener('DOMContentLoaded', () => {
+    hljs.highlightAll();
+  });
+
+  // ─── Active nav link on scroll ───────────────────────────────
+  const sections  = document.querySelectorAll('.section[id]');
+  const navLinks  = document.querySelectorAll('.nav-link[href^="#"]');
+
+  const setActive = (id) => {
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${id}`) {
+        link.classList.add('active');
+      }
+    });
+  };
+
+  // IntersectionObserver: dispara quando a seção entra na viewport
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      });
+    },
+    {
+      rootMargin: '-20% 0px -70% 0px', // Ativa quando ~30% da seção está visível
+      threshold: 0
+    }
+  );
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
